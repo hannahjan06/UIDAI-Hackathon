@@ -1,0 +1,42 @@
+Metrics to calculate:
+
+Total enrollments
+Adult enrollment ratio
+Enrollment spike factor
+Week‑on‑week enrollment growth
+
+===============================================================
+
+1. Total enrollments:
+Total_enrolments = bio_age_5_17 + bio_age_17_
+Computed at:
+pincode × week
+district × week
+Purpose:
+Detect spikes
+Baseline for all ratios
+----------------------------------------------------------------
+
+2. Adult enrollment ratio:
+Adult_ratio =
+  bio_age_17_ / (bio_age_5_17 + bio_age_17_ + 1)
+Interpretation:
+80–90% adults = unusual
+Useful for spotting bulk adult enrolments
+----------------------------------------------------------------
+
+3. Enrollment spike factor:
+spike_factor =
+  current_week_enrolments / (baseline_avg_enrolments + 1)
+Baseline = district or state average.
+Interpretation:
+3× baseline = anomaly candidate
+----------------------------------------------------------------
+
+4.Week-on-week enrollment growth:
+wow_enr_growth =
+  (this_week - last_week) / (last_week + 1)
+Use for:
+Enrollments
+Updates
+----------------------------------------------------------------
